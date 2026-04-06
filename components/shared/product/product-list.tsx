@@ -1,4 +1,5 @@
 import { type Product } from "@/types";
+import ProductCard from "./product-card";
 
 
 type ProductListProps = {
@@ -16,7 +17,7 @@ const ProductList = ({ data, title, limit }: ProductListProps) => {
                 data.length > 0 ? (
                     <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                         {limitedData.map((product: Product) => (
-                            <p key={product.slug}>{product.name}</p>
+                            <ProductCard key={product.slug} product={product} />
                         ))}
                     </div>
                 ) : (

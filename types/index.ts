@@ -1,4 +1,5 @@
 export type Product = {
+  id: string;
   name: string;
   slug: string;
   category: string;
@@ -11,4 +12,5 @@ export type Product = {
   stock: number;
   isFeatured: boolean;
   banner: string | null;
+  createdAt: Date;
 };

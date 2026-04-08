@@ -1,5 +1,6 @@
 import ProductList from "@/components/shared/product/product-list"
 import sampleData from "@/db/sample-data"
+import { getLatestProducts } from "@/lib/actions/product.actions"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -14,9 +15,11 @@ export const metadata: Metadata = {
 //const HomePage = async () => {
 const HomePage = async () => {
   //await delay(2000)
+  const latestProducts = await getLatestProducts()
+
   return (
     <div>
-      <ProductList data={sampleData.products} title="Newest Arrival" limit={4} />
+      <ProductList data={latestProducts} title="Newest Arrival" />
     </div>
   )
 }

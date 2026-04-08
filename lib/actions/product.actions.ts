@@ -12,7 +12,7 @@ export async function getLatestProducts(): Promise<Product[]> {
 
   return data.map((p) => ({
     ...p,
-    price: p.price.toNumber(),
-    rating: p.rating.toNumber(),
+    price: p.price.toString(),
+    rating: p.rating.toString(),
   }));
 }

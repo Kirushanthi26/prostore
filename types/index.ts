@@ -1,16 +1,10 @@
-export type Product = {
+import { insertProductSchema } from "@/lib/validator";
+import z from "zod";
+
+export type Product = z.infer<typeof insertProductSchema> & {
   id: string;
-  name: string;
-  slug: string;
-  category: string;
-  description: string;
-  images: string[];
   price: number;
-  brand: string;
-  rating: number;
+  rating: string;
   numReviews: number;
-  stock: number;
-  isFeatured: boolean;
-  banner: string | null;
   createdAt: Date;
 };

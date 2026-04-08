@@ -16,3 +16,18 @@ export async function getLatestProducts(): Promise<Product[]> {
     rating: p.rating.toString(),
   }));
 }
+
+// Get single product by slug
+export async function getProductBySlug(slug: string) {
+  const product = await prisma.product.findFirst({
+    where: { slug: slug },
+  });
+
+  if (!product) return null;
+
+  return {
+    ...product,
+    price: product.price.toString(),
+    rating: product.rating.toString(),
+  };
+}

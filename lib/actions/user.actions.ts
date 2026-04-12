@@ -8,6 +8,7 @@ export async function signInWithCredentials(
   formData: FormData,
 ) {
   try {
+    // Set user from form and validate it with Zod schema
     const user = signInFormSchema.parse({
       email: formData.get("email"),
       password: formData.get("password"),

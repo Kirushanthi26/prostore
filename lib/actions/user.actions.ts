@@ -39,5 +39,6 @@ export async function signInWithCredentials(
 
 // Sign the user out
 export async function signOutUser() {
+  // console.log("Sign out triggered");
   await signOut();
 }

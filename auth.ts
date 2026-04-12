@@ -60,6 +60,7 @@ export const config = {
   callbacks: {
     async session({ session, user, trigger, token }: any) {
       // Set the user id on the session
+      // Map the token data to the session object
       session.user.id = token.sub;
       session.user.role = token.role;
       session.user.name = token.name;
@@ -68,9 +69,12 @@ export const config = {
       if (trigger === "update") {
         session.user.name = user.name;
       }
+
+      // Return the updated session object
       return session;
     },
     async jwt({ token, user, trigger, session }: any) {
+      //console.log(token)
       // Assign user fields to token
       if (user) {
         token.role = user.role;
@@ -78,10 +82,22 @@ export const config = {
         // If user has no name then use the email
         if (user.name === "NO_NAME") {
           token.name = user.email!.split("@")[0];
+
+          // Update the user in the database with the new name
+          await prisma.user.update({
+            where: { id: user.id },
+            data: { name: token.name },
+          });
         } else {
           token.name = user.name;
         }
       }
+
+      // Handle session updates (e.g., name change)
+      if (session?.user.name && trigger === "update") {
+        token.name = session.user.name;
+      }
+
       return token;
     },
   },

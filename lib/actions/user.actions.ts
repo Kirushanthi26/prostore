@@ -2,6 +2,7 @@
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { signIn, signOut } from "@/auth";
 import { signInFormSchema } from "../validator";
+import { AuthError } from "next-auth";
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -21,6 +22,15 @@ export async function signInWithCredentials(
   } catch (error) {
     if (isRedirectError(error)) {
       throw error;
+    }
+
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case "CredentialsSignin":
+          return { success: false, message: "Invalid email or password" };
+        default:
+          return { success: false, message: "Something went wrong" };
+      }
     }
 
     return { success: false, message: "Invalid email or password" };

@@ -1,4 +1,5 @@
-import { compareSync } from "bcrypt-ts-edge";
+//import { compareSync } from "bcrypt-ts-edge";
+import { compare } from "bcrypt-ts-edge";
 import type { NextAuthConfig } from "next-auth";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
@@ -25,21 +26,18 @@ export const config = {
         password: { type: "password" },
       },
       async authorize(credentials) {
-        if (credentials == null) return null;
+        if (!credentials) return null;
 
-        // Find user in database
-        const user = await prisma.user.findFirst({
-          where: {
-            email: credentials.email as string,
-          },
+        const user = await prisma.user.findUnique({
+          where: { email: credentials.email as string },
         });
-        // Check if user exists and password is correct
+
         if (user && user.password) {
-          const isMatch = compareSync(
+          const isMatch = await compare(
             credentials.password as string,
             user.password,
           );
-          // If password is correct, return user object
+
           if (isMatch) {
             return {
               id: user.id,
@@ -49,7 +47,7 @@ export const config = {
             };
           }
         }
-        // If user doesn't exist or password is incorrect, return null
+
         return null;
       },
     }),

@@ -1,5 +1,6 @@
+"use server";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
-import { signIn, signOut } from "next-auth/react";
+import { signIn, signOut } from "@/auth";
 import { signInFormSchema } from "../validator";
 
 // Sign in the user with credentials

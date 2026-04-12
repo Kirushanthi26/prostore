@@ -19,3 +19,15 @@ export const insertProductSchema = z.object({
       "Price must have exactly two decimal places (e.g., 49.99)",
     ),
 });
+
+// Schema for signing in a user
+export const signInFormSchema = z.object({
+  email: z
+    .string()
+    .email({ message: "Invalid email" })
+    .min(3, { message: "Email must be at least 3 characters" }),
+
+  password: z
+    .string()
+    .min(3, { message: "Password must be at least 3 characters" }),
+});
